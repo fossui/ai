@@ -14,16 +14,18 @@ a current, structured, version-accurate description of the library.
 
 ## Use it
 
-The server is live at `https://mcp.fossui.org`. Point any MCP client at it.
+The MCP server is live at `https://mcp.fossui.org` (Streamable HTTP). Add it to
+any MCP client as a remote server with that URL:
 
-```
-claude mcp add --transport http fossui https://mcp.fossui.org
+```json
+{ "mcpServers": { "fossui": { "url": "https://mcp.fossui.org" } } }
 ```
 
 See [docs/mcp-server.md](docs/mcp-server.md) for the tools it exposes and how a
 tagged release redeploys it.
 
-Or install the Claude Code skill directly:
+No MCP? Paste [rules/fossui.md](rules/fossui.md) into your project's `AGENTS.md`,
+or install the agent skill:
 
 ```
 npx skills add fossui/ai
@@ -46,8 +48,8 @@ foss_ui_package/  ─►  generator  ─►  registry.json  ─►  server, llms
 generator/   Dart tool: reads the package, emits registry.json and llms.txt
 docs/        architecture guide (start at docs/00-architecture.md)
 server/      MCP server (Cloudflare Worker) serving registry.json over the protocol
-skill/       Claude Code skill carrying the fossui idioms
-rules/       a CLAUDE.md / AGENTS.md snippet to paste into a project
+skill/       agent skill (SKILL.md) carrying the fossui idioms
+rules/       an AGENTS.md snippet to paste into a project
 ```
 
 Every vehicle reads the one manifest, so none can drift.
@@ -56,8 +58,8 @@ Every vehicle reads the one manifest, so none can drift.
 
 ```
 cd generator
-dart run bin/generate.dart      # writes build/registry.json and build/llms.txt
-dart test                       # regenerates, then asserts the invariants
+fvm dart run bin/generate.dart  # writes build/, the skill and rules references, and the package llms.txt
+fvm dart test                   # regenerates, then asserts the invariants
 ```
 
 The package location comes from the first argument, then the `FOSSUI_PACKAGE`

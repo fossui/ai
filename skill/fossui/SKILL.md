@@ -38,20 +38,29 @@ content is the same; the server is just live and on demand.
 - **No per-instance token props.** There is no `color`, `borderRadius`, or
   `padding` on a component. Retheme globally through `FossThemeData`, or pass the
   component's `style` object for a one-off.
-- **Icon slots take any `Widget`.** The package has no icon dependency; examples
-  use Lucide.
+- **Icon slots take any `Widget`.** The package has no icon dependency; pass
+  an icon from whatever set the app already uses.
 - **Groups own the selection.** `FossRadioGroup(groupValue:, onChanged:, children:)`
   wrapping `FossRadio`s; `FossCheckboxGroup(values:, onChanged:, children:)`
   wrapping `FossCheckboxItem`s. Typed pick controls take typed items
   (`FossSelectItem`, `FossComboboxItem`), not raw strings.
+- **Items are data, not widgets.** `FossTab`, `FossMenuItem`,
+  `FossBottomNavItem`, and `FossSelectItem` carry a `String` label. A menu
+  divider is `FossMenuItem.separator()` in the same `items` list.
+- **A trigger that takes its own taps needs a controller.** A `FossButton` with
+  `onPressed` inside `FossMenu` wins the tap, so pass a `FossMenuController` and
+  point `onPressed` at `controller.toggle`.
 - **Overlays open with a launcher function**, not a constructor:
   `showFossDialog`, `showFossDrawer`, `showFossAlertDialog`. `showFossToast`
   requires a `FossToaster` near the app root.
 - **Horizontal `FossTabs` do not scroll.** On a phone keep labels short and few,
   or use the vertical orientation.
+- **`FossBottomNavBar` handles the bottom safe area.** Do not wrap it in a
+  `SafeArea`. Its `onChanged` also fires on a tap of the current destination.
 
 ## Before you finish
 
 Read back the diff and check: no string where an enum belongs, no `color`,
 `borderRadius`, or `padding` param, groups use `groupValue` / `values` with
-`children`, overlays use their `show...` launcher. Then run `flutter analyze`.
+`children`, items are data with `String` labels, overlays use their `show...`
+launcher. Then run `flutter analyze`.

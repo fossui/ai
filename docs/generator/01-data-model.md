@@ -30,7 +30,8 @@ Two files under `generator/build/`:
 
 The same `llms.txt` rendering is also written to `skill/fossui/reference.md` and
 `rules/reference.md`, so the skill and the rules ship a full, self-contained
-component reference that works with no MCP server and cannot drift.
+component reference that works with no MCP server and cannot drift. It also
+lands at the package root as the `llms.txt` the package ships.
 
 ### A component record
 
@@ -38,7 +39,7 @@ Every entry in `components[]` looks like this. Fields appear only when they appl
 
 ```
 name           FossButton
-category       Inputs | Feedback | Overlays | Layout
+category       Inputs | Feedback | Overlays | Layout | Typography
 import         package:fossui/fossui.dart
 summary        first prose paragraph of the class dartdoc
 constructors   [ { name, params: [ { name, type, required?, default?, doc? } ] } ]

@@ -6,16 +6,15 @@ Cloudflare Worker at `https://mcp.fossui.org`.
 
 ## Use it
 
-Point any MCP client at the endpoint.
+Point any MCP client that speaks Streamable HTTP at the endpoint: add a remote
+server with URL `https://mcp.fossui.org`. Most clients take a config entry like:
 
-Claude Code:
-
+```json
+{ "mcpServers": { "fossui": { "url": "https://mcp.fossui.org" } } }
 ```
-claude mcp add --transport http fossui https://mcp.fossui.org
-```
 
-Anything else that speaks Streamable HTTP: add a server with URL
-`https://mcp.fossui.org`.
+A client with its own CLI takes the same URL, for example
+`claude mcp add --transport http fossui https://mcp.fossui.org`.
 
 Once connected, the assistant has seven tools:
 
@@ -62,8 +61,8 @@ Pushing a `v*` tag to this repo deploys. The `deploy` workflow
 manifest, and redeploys the Worker, then smoke-tests the live URL.
 
 ```
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.4
+git push origin v0.1.4
 ```
 
 The workflow, in order:

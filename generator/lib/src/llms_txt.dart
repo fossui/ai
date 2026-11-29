@@ -26,6 +26,11 @@ String renderLlmsTxt(Map<String, Object?> registry) {
     ..writeln('## Setup')
     ..writeln()
     ..writeln(
+      'Add the package with `flutter pub add ${meta['package']}`, or '
+      "`${(registry['setup']! as Map)['pubspec']}` under `dependencies`.",
+    )
+    ..writeln()
+    ..writeln(
       'Register the theme once, then read tokens through '
       '`context.fossTheme`. There is no `FossApp` wrapper.',
     )

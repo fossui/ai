@@ -1,0 +1,38 @@
+tags: [menu, dropdown, actions, overflow, more, context, list, shortcut]
+whenToUse: >
+  A short list of actions behind a trigger: an overflow or "more" button, a row
+  of file or record actions. Each row is a label with an optional glyph and
+  shortcut. For a panel of arbitrary content use FossPopover; for picking a
+  value in a form use FossSelect.
+conventions:
+  do:
+    - Pass the rows as a List<FossMenuItem> to items; place FossMenuItem.separator() and FossMenuItem.label('Group') in the same list to divide and head groups.
+    - Give each action row an onSelected; selecting it runs the callback and closes the panel.
+    - Leave onSelected null for an inert row, such as a "coming soon" entry; it stays at full strength, keeps its place in the keyboard walk, and does nothing when selected.
+    - Use enabled false for a disabled row instead; it dims and is skipped by the keyboard walk. Use destructive true for a delete-style row.
+    - When the trigger handles its own taps (a FossButton with onPressed), create a FossMenuController, pass it to controller, and point the trigger at controller.toggle. A trigger with no input of its own needs no controller.
+    - Wrap a trigger its parent stretches, a list child for instance, in an Align; the panel anchors to the box the trigger occupies, not to what it paints.
+    - Set inset true on a row without an icon so its text lines up with rows that carry one.
+    - Pick the opening side with side (FossMenuSide) and the cross-axis alignment with align (FossMenuAlign).
+    - Retheme globally through FossThemeData, or pass a FossMenuStyle to style for one instance.
+  dont:
+    - Do not expect shortcut to bind a key; it is display only, so register the combination in the app yourself.
+    - Do not wrap rows in widgets or pass a Widget to label; FossMenuItem is data and label is a String.
+    - Do not rely on the menu's own tap when the trigger is a FossButton with onPressed; the button wins the gesture and the menu never opens.
+    - Do not reach for a color or borderRadius constructor param; those live on FossMenuStyle.
+commonMistakes:
+  - wrong: "FossMenuItem(label: 'Export', enabled: false) // coming soon"
+    right: "const FossMenuItem(label: 'Export') // coming soon: no onSelected"
+    why: enabled false dims the row and drops it from the keyboard walk; a null onSelected keeps it visible and reachable but inert.
+  - wrong: "FossMenu(items: items, child: FossButton(onPressed: () {}, child: const Text('Actions')))"
+    right: "FossMenu(controller: controller, items: items, child: FossButton(onPressed: controller.toggle, child: const Text('Actions')))"
+    why: A FossButton with onPressed wins the tap, so the menu never sees it; drive it through FossMenuController.toggle.
+  - wrong: "FossMenuItem(label: 'Save', shortcut: 'Ctrl S') // expects Ctrl S to save"
+    right: "FossMenuItem(label: 'Save', shortcut: 'Ctrl S', onSelected: save) // register Ctrl S in the app"
+    why: shortcut is display only; the menu never binds the key combination.
+  - wrong: "FossMenu(items: [FossMenuItem(label: const Text('Delete'), onSelected: remove)], child: trigger)"
+    right: "FossMenu(items: [FossMenuItem(label: 'Delete', destructive: true, onSelected: remove)], child: trigger)"
+    why: label is a String, not a Widget, and a destructive row is flagged with destructive, not a styled child.
+  - wrong: "FossMenu(items: [save, FossSeparator(), remove], child: trigger)"
+    right: "FossMenu(items: [save, const FossMenuItem.separator(), remove], child: trigger)"
+    why: items is a List<FossMenuItem>; a divider is the FossMenuItem.separator constructor, not a widget.

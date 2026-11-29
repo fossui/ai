@@ -46,12 +46,12 @@ void main() {
     const expected = {
       'FossAccordion', 'FossAlert', 'FossAlertDialog',
       'FossAutocomplete', 'FossAvatar', 'FossBadge',
-      'FossButton', 'FossCalendar', 'FossCard',
+      'FossBottomNavBar', 'FossButton', 'FossCalendar', 'FossCard',
       'FossCheckbox', 'FossChip', 'FossCombobox', 'FossDatePicker',
-      'FossDialog', 'FossDrawer', 'FossListTile', 'FossMeter',
+      'FossDialog', 'FossDrawer', 'FossListTile', 'FossMenu', 'FossMeter',
       'FossMultiCombobox', 'FossMultiSelect', 'FossNumberField',
       'FossOtpField', 'FossPagination', 'FossPopover', 'FossProgress',
-      'FossRadio', 'FossSelect', 'FossSeparator',
+      'FossRadio', 'FossRating', 'FossSelect', 'FossSeparator',
       'FossSkeleton', 'FossSlider', 'FossSpinner',
       'FossSwitch', 'FossTabs', 'FossText',
       'FossTextField', 'FossTimePicker', 'FossToast', 'FossToaster',
@@ -65,6 +65,16 @@ void main() {
     expect(rawJson, isNot(contains(r'{@template')));
     expect(rawJson, isNot(contains(r'{@macro')));
     expect(rawJson, isNot(contains(r'{@category')));
+  });
+
+  test('llms.txt pins the install to the package version', () {
+    final version = (registry['meta']! as Map)['version'];
+    expect(llms, contains('`fossui: ^$version`'));
+  });
+
+  test('names no icon package', () {
+    expect(rawJson.toLowerCase(), isNot(contains('lucide')));
+    expect(llms.toLowerCase(), isNot(contains('lucide')));
   });
 
   test('no em dashes anywhere', () {
@@ -112,6 +122,16 @@ void main() {
           as List;
       final names = [for (final p in params) (p as Map)['name']];
       expect(names, containsAll(<String>['groupValue', 'children']));
+    });
+
+    test('a companion its component does not prefix still binds to it', () {
+      final bar = components().firstWhere(
+        (c) => c['name'] == 'FossBottomNavBar',
+      );
+      final names = [
+        for (final c in bar['companions']! as List) (c as Map)['name'],
+      ];
+      expect(names, contains('FossBottomNavItem'));
     });
 
     test('overlays carry their launcher function with full params', () {

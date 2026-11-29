@@ -24,6 +24,6 @@ commonMistakes:
   - wrong: "FossButton(variant: 'primary', onPressed: _save, child: Text('Save'))"
     right: "FossButton(variant: FossButtonVariant.primary, onPressed: _save, child: const Text('Save'))"
     why: variant is an enum, not a string.
-  - wrong: "FossButton.icon(icon: Icon(LucideIcons.x), onPressed: _close)"
-    right: "FossButton.icon(icon: const Icon(LucideIcons.x), semanticLabel: 'Close', onPressed: _close)"
+  - wrong: "FossButton.icon(icon: Icon(closeIcon), onPressed: _close)"
+    right: "FossButton.icon(icon: const Icon(closeIcon), semanticLabel: 'Close', onPressed: _close)"
     why: An icon-only button needs a semanticLabel for assistive tech.

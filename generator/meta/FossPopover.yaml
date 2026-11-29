@@ -7,7 +7,8 @@ whenToUse: >
 conventions:
   do:
     - Provide builder for the surface content and child for the trigger; both are required.
-    - Choose placement with side and align (enums); nudge with sideOffset and alignOffset.
+    - Choose placement with side and align (enums); nudge with sideOffset and alignOffset. The surface flips when that side lacks room, opens on the roomier side and shrinks when neither fits, and stays clear of the system bars, the notch, and the keyboard.
+    - Pass a focusable trigger, such as a FossButton, as child as is; the popover keeps it a single Tab stop and returns focus to it on close. A trigger that cannot take focus opens with Enter or Space.
     - Set modal to true when you need a scrim and a focus trap; leave it false for a non-blocking panel.
     - Drive open state with a FossPopoverController, or open plus onOpenChange for controlled mode.
     - Retheme globally through FossThemeData; for a one-off surface pass a FossPopoverStyle to style.
