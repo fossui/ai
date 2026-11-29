@@ -1,6 +1,7 @@
 // Reads foss_ui_package via the analyzer and writes build/registry.json and
-// build/llms.txt. The package location comes from the first argument, then the
-// FOSSUI_PACKAGE environment variable, then the default below.
+// build/llms.txt, plus the llms.txt the package ships at its root. The package
+// location comes from the first argument, then the FOSSUI_PACKAGE environment
+// variable, then the default below.
 
 import 'dart:convert';
 import 'dart:io';
@@ -26,12 +27,14 @@ Future<void> main(List<String> args) async {
   final json = const JsonEncoder.withIndent('  ').convert(registry);
   File('build/registry.json').writeAsStringSync('$json\n');
 
-  // The flat overview, and the standalone reference bundled with the skill and
-  // the rules so both work with no MCP server. One rendering, so they agree.
+  // The flat overview, the standalone reference bundled with the skill and the
+  // rules so both work with no MCP server, and the copy the package ships. One
+  // rendering, so they agree.
   final llms = renderLlmsTxt(registry);
   File('build/llms.txt').writeAsStringSync(llms);
   _writeReference('../skill/fossui/reference.md', llms);
   _writeReference('../rules/reference.md', llms);
+  _writeReference('$packageRoot/llms.txt', llms);
 
   final components = (registry['components']! as List)
       .cast<Map<String, Object?>>();

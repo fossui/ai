@@ -62,7 +62,9 @@ For each component (`_component`):
 - **Enums** (`_enumValues`): every value with its per-value dartdoc.
 - **Ownership** (`ownsName`): a component claims the companions and enums its name
   prefixes, but only when no longer-named component also prefixes them, so
-  `FossTabsVariant` binds to `FossTabs`, not `FossTab`.
+  `FossTabsVariant` binds to `FossTabs`, not `FossTab`. A companion no component
+  name prefixes binds to the component whose constructor takes it, so
+  `FossBottomNavItem` lands under `FossBottomNavBar` instead of being dropped.
 
 ## 6. Expand macros
 

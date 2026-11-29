@@ -8,6 +8,10 @@ dart run bin/generate.dart      # writes build/registry.json, build/llms.txt, an
 dart test                       # regenerates, then asserts the invariants
 ```
 
+It also writes `llms.txt` at the package root, the copy the package ships. That
+edits the package working tree, so commit it there with the release, or point the
+run at a scratch copy (`FOSSUI_PACKAGE=/path/to/copy`) to leave the package alone.
+
 The generator reads the package through the SDK pinned by `.fvmrc`. Run it with
 that SDK (for example `fvm dart run bin/generate.dart`).
 

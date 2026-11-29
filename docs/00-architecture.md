@@ -13,8 +13,8 @@ delivery vehicles can disagree.
 ```
 generator/   Dart tool. Reads the package, writes registry.json + llms.txt + the references.
 server/      MCP server (Cloudflare Worker). Serves registry.json over the protocol.
-skill/       Claude Code skill. Hand-authored idioms + a generated reference.md.
-rules/       CLAUDE.md / AGENTS.md paste-in snippet + a generated reference.md.
+skill/       Agent skill (SKILL.md). Hand-authored idioms + a generated reference.md.
+rules/       AGENTS.md paste-in snippet + a generated reference.md.
 docs/        This guide (architecture) + generator and server internals.
 ```
 
@@ -108,7 +108,7 @@ agent   writes variant: FossButtonVariant.primary   (never the string 'primary')
 
 ```
 # generator (cd generator)
-dart run bin/generate.dart     # write build/registry.json + build/llms.txt
+fvm dart run bin/generate.dart # write build/, the references, and the package llms.txt
 dart test                      # regenerate, then assert invariants
 dart analyze                   # lint
 
@@ -123,7 +123,7 @@ npx tsc --noEmit               # typecheck
 
 ```
 server/   live, exact, on-demand per-component API   -> best with an agent
-skill/    idioms + bundled reference, self-contained -> Claude Code, no server needed
+skill/    idioms + bundled reference, self-contained -> skill-aware agents, no server
 rules/    paste-in idioms + bundled reference        -> any agent, no server needed
 llms.txt  flat whole-library overview                -> read-the-whole-thing clients
 ```

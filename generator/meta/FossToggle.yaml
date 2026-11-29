@@ -24,6 +24,6 @@ commonMistakes:
   - wrong: "FossToggle(pressed: bold, onPressedChanged: (v) {}, enabled: false)"
     right: "FossToggle(pressed: bold, onPressedChanged: null)"
     why: There is no enabled param; a null onPressedChanged disables the toggle.
-  - wrong: "FossToggle(pressed: on, onPressedChanged: (v) {}, child: const Icon(LucideIcons.bold))"
-    right: "FossToggle(pressed: on, onPressedChanged: (v) {}, semanticLabel: 'Bold', child: const Icon(LucideIcons.bold))"
+  - wrong: "FossToggle(pressed: on, onPressedChanged: (v) {}, child: const Icon(boldIcon))"
+    right: "FossToggle(pressed: on, onPressedChanged: (v) {}, semanticLabel: 'Bold', child: const Icon(boldIcon))"
     why: An icon-only toggle needs a semanticLabel for assistive tech.

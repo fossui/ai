@@ -46,10 +46,27 @@ List<Map<String, Object?>> _ownedCompanions(ClassElement cls, ApiSurface api) {
   final name = cls.name!;
   return [
     for (final c in api.companions)
-      if (_owns(name, c.name!, api.primaryNames)) _companion(c, _kind(c.name!)),
+      if (_owns(name, c.name!, api.primaryNames) ||
+          (_unprefixed(c, api) && _takes(cls, c.name!)))
+        _companion(c, _kind(c.name!)),
     for (final o in api.orphanItems)
       if (name != o.name && name.startsWith(o.name!)) _companion(o, 'item'),
   ];
+}
+
+// A companion no component name prefixes, such as FossBottomNavItem beside
+// FossBottomNavBar, binds instead to the component whose constructor takes it,
+// so it is not dropped from the registry.
+bool _unprefixed(ClassElement companion, ApiSurface api) =>
+    !api.primaryNames.any((p) => _owns(p, companion.name!, api.primaryNames));
+
+bool _takes(ClassElement cls, String type) {
+  final word = RegExp('\\b$type\\b');
+  return cls.constructors.any(
+    (ctor) => ctor.formalParameters.any(
+      (p) => word.hasMatch(p.type.getDisplayString()),
+    ),
+  );
 }
 
 // A companion record: its summary plus the constructors an agent must call to

@@ -1,0 +1,35 @@
+tags: [navigation, bottom, tab bar, nav bar, destinations, mobile, app shell]
+whenToUse: >
+  The strip of three to five top-level destinations at the bottom of a phone
+  screen, each a glyph over a short label. It handles the bottom safe-area inset
+  itself. For switching panels inside one screen use FossTabs.
+conventions:
+  do:
+    - Type the bar by its destination value, FossBottomNavBar<T>, and pass a List<FossBottomNavItem<T>> to items.
+    - Give every FossBottomNavItem a value and a label; the label is the name the cell announces.
+    - Hold the current destination yourself; pass it as value and update it from onChanged. value must match one item's value, and item values must be unique.
+    - Pass at least two items; three to five fit a phone.
+    - Disable one destination with enabled false on its item; a null onChanged dims the whole bar and takes no input.
+    - Treat onChanged on the current destination as a reselect, for scroll to top or pop to root.
+    - Pass selectedIcon for a filled variant of an outline glyph, and badge for a count or a dot.
+    - Place it at the bottom of the screen as is; it adds the bottom safe-area inset and paints through it.
+    - Retheme globally through FossThemeData, or pass a FossBottomNavBarStyle to style for one instance.
+  dont:
+    - Do not wrap it in a SafeArea; that doubles the bottom inset and leaves a gap below the fill.
+    - Do not ignore a callback whose value equals the current one; onChanged fires on every tap, including a reselect.
+    - Do not use the index of the destination as a stand-in for value unless T is int; the bar reports the item's value.
+    - Do not put meaning only in badge; it is decorative, so fold anything it conveys into label.
+    - Do not reach for a color constructor param; colors live on FossBottomNavBarStyle.
+commonMistakes:
+  - wrong: "SafeArea(child: FossBottomNavBar<String>(items: items, value: tab, onChanged: onTab))"
+    right: "FossBottomNavBar<String>(items: items, value: tab, onChanged: onTab)"
+    why: The bar adds the bottom safe-area inset itself; a SafeArea doubles it.
+  - wrong: "FossBottomNavBar<String>(items: items, value: tab, onChanged: (v) => _router.go(v))"
+    right: "FossBottomNavBar<String>(items: items, value: tab, onChanged: (v) => v == tab ? _scrollToTop() : _router.go(v))"
+    why: onChanged also fires on a tap of the current destination, so handle the reselect.
+  - wrong: "FossBottomNavBar(items: items, currentIndex: 0, onTap: (i) {})"
+    right: "FossBottomNavBar<String>(items: items, value: tab, onChanged: (v) => setState(() => tab = v))"
+    why: The bar is keyed by each item's value, through value and onChanged; there is no currentIndex or onTap.
+  - wrong: "FossBottomNavItem(value: 'home', label: const Text('Home'), icon: const Icon(homeIcon))"
+    right: "FossBottomNavItem(value: 'home', label: 'Home', icon: const Icon(homeIcon))"
+    why: label is a String, the name the cell announces, not a Widget.

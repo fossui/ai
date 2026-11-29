@@ -9,7 +9,7 @@ conventions:
   do:
     - Wrap the trigger widget in child; it renders as-is with no added visual.
     - Set message as a plain String; the tooltip announces it through the trigger's semantics.
-    - Set the preferred edge with side; it is a FossTooltipSide enum and flips to the opposite side to stay on screen.
+    - Set the preferred edge with side; it is a FossTooltipSide enum. The popup flips when that side lacks room, opens on the roomier side and shrinks when neither fits, and stays clear of the system bars, the notch, and the keyboard.
     - Tune the appear and dismiss timing with showDelay and hideDelay.
     - Use semanticLabel to override the announced text when it should differ from message.
     - For a one-off look, pass a FossTooltipStyle to style; retheme globally via FossThemeData otherwise.
@@ -21,7 +21,7 @@ conventions:
     - Do not rely on hover alone for touch; the tooltip also opens on long-press.
 commonMistakes:
   - wrong: "FossTooltip(message: 'Copy link') // no child"
-    right: "FossTooltip(message: 'Copy link', child: FossButton(onPressed: copy, child: const Icon(LucideIcons.copy)))"
+    right: "FossTooltip(message: 'Copy link', child: FossButton(onPressed: copy, child: const Icon(copyIcon)))"
     why: The tooltip wraps a trigger; child is required.
   - wrong: "FossTooltip(message: const Text('Copy'), child: button)"
     right: "FossTooltip(message: 'Copy', child: button)"

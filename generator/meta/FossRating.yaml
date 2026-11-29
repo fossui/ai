@@ -1,0 +1,35 @@
+tags: [rating, stars, review, score, feedback, input, average]
+whenToUse: >
+  A row of star marks for a score out of count: an input when the user rates
+  something, or a read-only display of an average. One widget covers both; the
+  onChanged callback decides which. For a continuous value on a range use
+  FossSlider.
+conventions:
+  do:
+    - Pass value as a double in 0..count; count defaults to 5.
+    - Add onChanged to make the row interactive; it is controlled, so hold the value and update it from the callback.
+    - Leave onChanged null for a read-only display, such as an average of 4.3, which paints the exact fraction.
+    - Snap input to halves with precision FossRatingPrecision.half; display is unaffected.
+    - Pick the glyph box with size (FossRatingSize.sm 16, .md 20, .lg 24).
+    - Swap the marks for any icon set with emptyIcon and filledIcon; both are clipped for a partial fill.
+    - Name an interactive row with semanticLabel.
+    - Retheme globally through FossThemeData, or pass a FossRatingStyle to style for one instance.
+  dont:
+    - Do not use enabled false to make a display; a null onChanged is the display, enabled false is an interactive row refusing input.
+    - Do not pass a String for value; it is a double.
+    - Do not expect the row to hold its own value; without your setState it never changes.
+    - Do not expect a tap to clear the rating; input never reaches 0, so offer a separate reset control when the user needs one.
+    - Do not reach for a color constructor param; filledColor and emptyColor live on FossRatingStyle.
+commonMistakes:
+  - wrong: "FossRating(value: rating) // expects taps to rate"
+    right: "FossRating(value: rating, onChanged: (v) => setState(() => rating = v))"
+    why: Without onChanged the row is a read-only display and takes no input.
+  - wrong: "FossRating(value: 4.3, onChanged: null, enabled: false)"
+    right: "FossRating(value: 4.3)"
+    why: A null onChanged already makes a read-only display; enabled false announces a disabled control instead.
+  - wrong: "FossRating(value: score, allowHalf: true, onChanged: onChanged)"
+    right: "FossRating(value: score, precision: FossRatingPrecision.half, onChanged: onChanged)"
+    why: Half steps come from the precision enum; there is no allowHalf flag.
+  - wrong: "FossRating(value: 4, color: Colors.amber)"
+    right: "FossRating(value: 4, style: const FossRatingStyle(filledColor: Color(0xFFF59E0B)))"
+    why: There is no color param; per-instance colors go through FossRatingStyle.

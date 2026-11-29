@@ -36,7 +36,7 @@ commonMistakes:
   - wrong: "FossTextField(size: 'lg', label: 'Name')"
     right: "FossTextField(size: FossTextFieldSize.lg, label: 'Name')"
     why: size is an enum, not a string.
-  - wrong: "FossTextField(maxLines: 5, leading: const Icon(LucideIcons.mail))"
+  - wrong: "FossTextField(maxLines: 5, leading: const Icon(mailIcon))"
     right: "FossTextField(maxLines: 5, minLines: 3)"
     why: leading and trailing are single-line only; a multiline field asserts against them.
   - wrong: "FossTextField(label: 'Search', borderRadius: 999)"

@@ -8,7 +8,8 @@ conventions:
   do:
     - Hold the page yourself and pass page, pageCount, and onPageChanged; page must be within 1 to pageCount.
     - Treat siblingCount as a ceiling; the row uses the widest run its width can hold.
-    - Give the row a width. It reads the width it is given and cannot report an intrinsic size, so avoid IntrinsicWidth and Table cells, and leave it roughly 360 logical pixels or more at the default button size.
+    - Give the row a width. It reads the width it is given and cannot report an intrinsic size, so avoid IntrinsicWidth and Table cells.
+    - Expect a narrow row to shrink, not overflow; below seven slots it drops the first and last pages and the ellipses for a plain run around the current page, down to previous, current, and next.
     - Pass a null onPageChanged to make the row inert and dimmed while a page loads.
     - Name the parts with label, pageLabel, previousLabel, nextLabel, and moreLabel for assistive technology.
     - Retheme globally through FossThemeData, or pass a FossPaginationStyle to style for one row.
